@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Omnium Applications</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black: #0f0f0f;
+      --white: #f8f6f2;
+      --maroon: #6b1a2a;
+      --muted: #888;
+      --rule: #d8d4cc;
+    }
+
+    html { font-size: 16px; }
+
+    body {
+      background: var(--white);
+      color: var(--black);
+      font-family: 'Inter', sans-serif;
+      font-weight: 300;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      padding: 48px 64px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+
+    .wordmark {
+      font-family: 'IM Fell English', serif;
+      font-size: 1.125rem;
+      letter-spacing: 0.02em;
+      color: var(--black);
+      text-decoration: none;
+    }
+
+    .wordmark span {
+      color: var(--maroon);
+    }
+
+    nav a {
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-decoration: none;
+      margin-left: 32px;
+    }
+
+    nav a:hover { color: var(--black); }
+
+    main {
+      flex: 1;
+      padding: 96px 64px 64px;
+      max-width: 960px;
+    }
+
+    .eyebrow {
+      font-size: 0.6875rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--maroon);
+      margin-bottom: 24px;
+    }
+
+    h1 {
+      font-family: 'IM Fell English', serif;
+      font-size: clamp(2.5rem, 6vw, 4.5rem);
+      font-weight: 400;
+      line-height: 1.1;
+      letter-spacing: -0.01em;
+      margin-bottom: 32px;
+      max-width: 720px;
+    }
+
+    .intro {
+      font-size: 0.9375rem;
+      line-height: 1.7;
+      color: #444;
+      max-width: 480px;
+      margin-bottom: 80px;
+    }
+
+    .rule {
+      width: 40px;
+      height: 1px;
+      background: var(--maroon);
+      margin-bottom: 48px;
+    }
+
+    .apps-label {
+      font-size: 0.6875rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 24px;
+    }
+
+    .apps {
+      list-style: none;
+      border-top: 1px solid var(--rule);
+    }
+
+    .app {
+      border-bottom: 1px solid var(--rule);
+      padding: 28px 0;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: baseline;
+      gap: 16px;
+    }
+
+    .app-name {
+      font-family: 'IM Fell English', serif;
+      font-size: 1.375rem;
+      font-weight: 400;
+      margin-bottom: 6px;
+    }
+
+    .app-desc {
+      font-size: 0.8125rem;
+      color: #666;
+      line-height: 1.5;
+      max-width: 420px;
+    }
+
+    .app-status {
+      font-size: 0.625rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .app-status.live {
+      color: var(--maroon);
+    }
+
+    footer {
+      padding: 32px 64px;
+      border-top: 1px solid var(--rule);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .footer-copy {
+      font-size: 0.6875rem;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+    }
+
+    .footer-location {
+      font-size: 0.6875rem;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+      font-style: italic;
+    }
+
+    @media (max-width: 640px) {
+      header { padding: 32px 24px 0; }
+      main { padding: 64px 24px 48px; }
+      footer { padding: 24px; flex-direction: column; gap: 8px; align-items: flex-start; }
+      .app { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a class="wordmark" href="/">Omnium<span>.</span></a>
+    <nav>
+      <a href="mailto:ben@omniumapps.com">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <p class="eyebrow">Omnium Applications</p>
+    <h1>Software applications built to solve problems.</h1>
+    <p class="intro">Located in Omaha, NE and the cloud.</p>
+
+    <div class="rule"></div>
+
+    <p class="apps-label">Applications</p>
+    <ul class="apps">
+      <li class="app">
+        <div>
+          <p class="app-name">PickiPicki</p>
+          <p class="app-desc">Group dining decisions, solved.</p>
+        </div>
+        <span class="app-status live">Beta</span>
+      </li>
+      <li class="app">
+        <div>
+          <p class="app-name">Powder Day Alarm</p>
+          <p class="app-desc">A shared alarm for ski groups.</p>
+        </div>
+        <span class="app-status">Coming Soon</span>
+      </li>
+      <li class="app">
+        <div>
+          <p class="app-name">Untitled Plant Game</p>
+          <p class="app-desc">A game about plants.</p>
+        </div>
+        <span class="app-status">In Development</span>
+      </li>
+    </ul>
+  </main>
+
+  <footer>
+    <span class="footer-copy">&copy; 2026 Omnium Applications, LLC</span>
+    <span class="footer-location">Omaha, Nebraska</span>
+  </footer>
+
+</body>
+</html>
