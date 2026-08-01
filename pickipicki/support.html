@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PickiPicki Support — Omnium Applications</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black: #0f0f0f;
+      --white: #f8f6f2;
+      --maroon: #6b1a2a;
+      --muted: #888;
+      --rule: #d8d4cc;
+    }
+
+    html { font-size: 16px; }
+
+    body {
+      background: var(--white);
+      color: var(--black);
+      font-family: 'Inter', sans-serif;
+      font-weight: 300;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      padding: 48px 64px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+
+    .wordmark {
+      font-family: 'IM Fell English', serif;
+      font-size: 1.125rem;
+      letter-spacing: 0.02em;
+      color: var(--black);
+      text-decoration: none;
+    }
+
+    .wordmark span { color: var(--maroon); }
+
+    nav a {
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-decoration: none;
+      margin-left: 32px;
+    }
+
+    nav a:hover { color: var(--black); }
+
+    main {
+      flex: 1;
+      padding: 96px 64px 64px;
+      max-width: 720px;
+    }
+
+    .eyebrow {
+      font-size: 0.6875rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--maroon);
+      margin-bottom: 24px;
+    }
+
+    h1 {
+      font-family: 'IM Fell English', serif;
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 400;
+      line-height: 1.1;
+      letter-spacing: -0.01em;
+      margin-bottom: 12px;
+    }
+
+    .subtitle {
+      font-size: 0.9375rem;
+      color: var(--muted);
+      margin-bottom: 48px;
+    }
+
+    .rule {
+      width: 40px;
+      height: 1px;
+      background: var(--maroon);
+      margin-bottom: 40px;
+    }
+
+    h2 {
+      font-family: 'IM Fell English', serif;
+      font-size: 1.375rem;
+      font-weight: 400;
+      margin-top: 40px;
+      margin-bottom: 12px;
+    }
+
+    p, li {
+      font-size: 0.9375rem;
+      line-height: 1.7;
+      color: #333;
+    }
+
+    p { margin-bottom: 16px; }
+
+    ul, ol {
+      margin: 0 0 16px 20px;
+    }
+
+    li { margin-bottom: 6px; }
+
+    strong { font-weight: 400; color: var(--black); }
+
+    a { color: var(--maroon); }
+
+    .contact-box {
+      background: #fff;
+      border: 1px solid var(--rule);
+      border-radius: 12px;
+      padding: 24px;
+      margin-top: 48px;
+    }
+
+    .contact-box p:last-child { margin-bottom: 0; }
+
+    footer {
+      padding: 32px 64px;
+      border-top: 1px solid var(--rule);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .footer-copy {
+      font-size: 0.6875rem;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+    }
+
+    .footer-links a {
+      font-size: 0.6875rem;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+      text-decoration: none;
+      margin-left: 20px;
+    }
+
+    .footer-links a:hover { color: var(--black); }
+
+    @media (max-width: 640px) {
+      header { padding: 32px 24px 0; }
+      main { padding: 64px 24px 48px; }
+      footer { padding: 24px; flex-direction: column; align-items: flex-start; }
+      .footer-links a { margin-left: 0; margin-right: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a class="wordmark" href="/">Omnium<span>.</span></a>
+    <nav>
+      <a href="/pickipicki/">PickiPicki</a>
+      <a href="mailto:ben@omniumapps.com">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <p class="eyebrow">Support</p>
+    <h1>PickiPicki</h1>
+    <p class="subtitle">Help with your account, your group, and how PickiPicki works.</p>
+
+    <div class="rule"></div>
+
+    <h2>Getting started</h2>
+    <p>Sign in with Apple, Google, or continue as a guest. On first sign-in you'll build a food profile — cuisines you like, ones you don't, any dietary restrictions, price range, and how far you're willing to travel. You can edit any of this later from your Profile tab.</p>
+
+    <h2>Dietary restrictions</h2>
+    <p>Pick from common restrictions (Celiac/GF, Vegan, Vegetarian, Nut Allergy, Dairy-Free, Kosher, Halal, Shellfish Allergy) or add your own under "Other." Custom restrictions are described in your own words — the more specific you are, the better we can match restaurants to your actual needs.</p>
+
+    <h2>Adding family members</h2>
+    <p>If someone in your household doesn't need their own PickiPicki login — a kid, for example — add them as a dependent profile from your Profile tab. Dependents get the same profile fields (cuisines, restrictions, price range) and are included whenever you start a session, but can't sign in on their own.</p>
+
+    <h2>Starting a session</h2>
+    <p>From a group, tap to start a session and share your location and search radius. Everyone's profile gets researched individually against nearby restaurants, then we weigh everyone's needs against each other to build a short list. The group still makes the final call — PickiPicki narrows it down, you decide.</p>
+
+    <h2>Adding friends and groups</h2>
+    <p>Add friends with a QR code, a friend code, or by matching your phone contacts (only phone numbers you submit are checked against existing PickiPicki accounts — nothing else from your address book is stored). Form a standing group for people you eat out with regularly.</p>
+
+    <h2>Deleting your account</h2>
+    <p>Go to <strong>Profile → Delete Account</strong>. This permanently removes your account, profile, dependents, group memberships, and session history. This action can't be undone. See our <a href="/pickipicki-privacy.html">Privacy Policy</a> for details on what's stored and how it's used.</p>
+
+    <h2>Troubleshooting sign-in</h2>
+    <p>If Sign in with Apple or Google isn't working, try signing out and back in from a fresh app launch. If problems continue, reach out below and let us know which sign-in method and what happened.</p>
+
+    <div class="contact-box">
+      <h2 style="margin-top: 0;">Still need help?</h2>
+      <p>Email <a href="mailto:ben@omniumapps.com">ben@omniumapps.com</a> and we'll get back to you.</p>
+    </div>
+  </main>
+
+  <footer>
+    <span class="footer-copy">&copy; 2026 Omnium Applications, LLC</span>
+    <span class="footer-links">
+      <a href="/pickipicki/">PickiPicki</a>
+      <a href="/pickipicki-privacy.html">Privacy Policy</a>
+      <a href="mailto:ben@omniumapps.com">Contact</a>
+    </span>
+  </footer>
+
+</body>
+</html>

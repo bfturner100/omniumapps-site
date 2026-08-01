@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PickiPicki — Group dining, decided</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black: #0f0f0f;
+      --white: #f8f6f2;
+      --maroon: #6b1a2a;
+      --muted: #888;
+      --rule: #d8d4cc;
+    }
+
+    html { font-size: 16px; }
+
+    body {
+      background: var(--white);
+      color: var(--black);
+      font-family: 'Inter', sans-serif;
+      font-weight: 300;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      padding: 48px 64px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+
+    .wordmark {
+      font-family: 'IM Fell English', serif;
+      font-size: 1.125rem;
+      letter-spacing: 0.02em;
+      color: var(--black);
+      text-decoration: none;
+    }
+
+    .wordmark span { color: var(--maroon); }
+
+    nav a {
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-decoration: none;
+      margin-left: 32px;
+    }
+
+    nav a:hover { color: var(--black); }
+
+    main {
+      flex: 1;
+      padding: 80px 64px 64px;
+      max-width: 1040px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .eyebrow {
+      font-size: 0.6875rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--maroon);
+      margin-bottom: 24px;
+      text-align: center;
+    }
+
+    h1 {
+      font-family: 'IM Fell English', serif;
+      font-size: clamp(2.5rem, 6vw, 4.25rem);
+      font-weight: 400;
+      line-height: 1.1;
+      letter-spacing: -0.01em;
+      margin-bottom: 24px;
+      text-align: center;
+    }
+
+    .intro {
+      font-size: 1.0625rem;
+      line-height: 1.7;
+      color: #444;
+      max-width: 620px;
+      margin: 0 auto 40px;
+      text-align: center;
+    }
+
+    .ctas {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      margin-bottom: 80px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
+      font-size: 0.8125rem;
+      letter-spacing: 0.04em;
+      text-decoration: none;
+      padding: 12px 28px;
+      border-radius: 100px;
+      border: 1px solid var(--black);
+    }
+
+    .btn-primary {
+      background: var(--maroon);
+      border-color: var(--maroon);
+      color: var(--white);
+    }
+
+    .btn-secondary {
+      color: var(--black);
+    }
+
+    .shots {
+      display: flex;
+      justify-content: center;
+      gap: 32px;
+      margin-bottom: 96px;
+      flex-wrap: wrap;
+    }
+
+    .shots img {
+      width: 260px;
+      max-width: 80vw;
+      border-radius: 24px;
+      border: 1px solid var(--rule);
+      box-shadow: 0 24px 48px rgba(0,0,0,0.12);
+    }
+
+    .rule {
+      width: 40px;
+      height: 1px;
+      background: var(--maroon);
+      margin: 0 auto 48px;
+    }
+
+    .features-label {
+      font-size: 0.6875rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 24px;
+      text-align: center;
+    }
+
+    .features {
+      list-style: none;
+      max-width: 640px;
+      margin: 0 auto 96px;
+    }
+
+    .feature {
+      border-bottom: 1px solid var(--rule);
+      padding: 24px 0;
+    }
+
+    .feature:first-child { border-top: 1px solid var(--rule); }
+
+    .feature-name {
+      font-family: 'IM Fell English', serif;
+      font-size: 1.25rem;
+      font-weight: 400;
+      margin-bottom: 6px;
+    }
+
+    .feature-desc {
+      font-size: 0.875rem;
+      color: #666;
+      line-height: 1.6;
+    }
+
+    .principle {
+      text-align: center;
+      max-width: 560px;
+      margin: 0 auto 40px;
+    }
+
+    .principle-label {
+      font-size: 0.6875rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--maroon);
+      margin-bottom: 16px;
+    }
+
+    .principle-text {
+      font-family: 'IM Fell English', serif;
+      font-size: 1.5rem;
+      line-height: 1.4;
+      color: var(--black);
+    }
+
+    footer {
+      padding: 32px 64px;
+      border-top: 1px solid var(--rule);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .footer-copy {
+      font-size: 0.6875rem;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+    }
+
+    .footer-links a {
+      font-size: 0.6875rem;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+      text-decoration: none;
+      margin-left: 20px;
+    }
+
+    .footer-links a:hover { color: var(--black); }
+
+    @media (max-width: 640px) {
+      header { padding: 32px 24px 0; }
+      main { padding: 56px 24px 48px; }
+      footer { padding: 24px; flex-direction: column; align-items: flex-start; }
+      .footer-links a { margin-left: 0; margin-right: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a class="wordmark" href="/">Omnium<span>.</span></a>
+    <nav>
+      <a href="/pickipicki/support.html">Support</a>
+      <a href="mailto:ben@omniumapps.com">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <p class="eyebrow">PickiPicki</p>
+    <h1>Group dining, decided.</h1>
+    <p class="intro">Picking a restaurant for a group is easy until someone's celiac, someone's vegetarian, someone's on a budget, and someone just really doesn't want Thai again. PickiPicki solves it — we research each person's needs individually, then hand your group a short list to choose from. You still decide.</p>
+
+    <div class="ctas">
+      <a class="btn btn-primary" href="#">Get PickiPicki</a>
+      <a class="btn btn-secondary" href="/pickipicki/support.html">Support</a>
+    </div>
+
+    <div class="shots">
+      <img src="assets/screenshot-dietary.png" alt="PickiPicki dietary restrictions screen, showing profile options like Celiac/GF, Vegan, Vegetarian, and a custom restriction field">
+      <img src="assets/screenshot-recommendations.png" alt="PickiPicki restaurant recommendations screen, showing a group score, photo, and rationale for a matched restaurant">
+    </div>
+
+    <div class="rule"></div>
+
+    <p class="features-label">How it works</p>
+    <ul class="features">
+      <li class="feature">
+        <p class="feature-name">Build your food profile</p>
+        <p class="feature-desc">Cuisines you love, ones you don't, dietary restrictions as specific as you need — from "gluten-free" to a custom note we'll actually read — price range, and how far you're willing to travel.</p>
+      </li>
+      <li class="feature">
+        <p class="feature-name">Start a session with your group</p>
+        <p class="feature-desc">We research nearby restaurants against each person's profile individually, then weigh everyone's needs against each other to surface a short list of places that actually work for the whole group.</p>
+      </li>
+      <li class="feature">
+        <p class="feature-name">Add family as dependent profiles</p>
+        <p class="feature-desc">Kids or family members who don't need their own login still get a full profile, so their dietary needs count too.</p>
+      </li>
+      <li class="feature">
+        <p class="feature-name">Friend groups, your way</p>
+        <p class="feature-desc">Add friends by QR code, a friend code, or by matching your contacts. Form standing groups for the people you eat out with most.</p>
+      </li>
+      <li class="feature">
+        <p class="feature-name">Remembers your history</p>
+        <p class="feature-desc">Past sessions are saved, so your group's go-to spots are one tap away — you're not solving the same problem twice.</p>
+      </li>
+    </ul>
+
+    <div class="principle">
+      <p class="principle-label">Our principle</p>
+      <p class="principle-text">PickiPicki doesn't pick for you — it does the research so your group can actually agree, and still choose for yourselves.</p>
+    </div>
+  </main>
+
+  <footer>
+    <span class="footer-copy">&copy; 2026 Omnium Applications, LLC</span>
+    <span class="footer-links">
+      <a href="/pickipicki/support.html">Support</a>
+      <a href="/pickipicki-privacy.html">Privacy Policy</a>
+      <a href="mailto:ben@omniumapps.com">Contact</a>
+    </span>
+  </footer>
+
+</body>
+</html>
