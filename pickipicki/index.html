@@ -6,230 +6,269 @@
   <title>PickiPicki — Group dining, decided</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
-      --black: #0f0f0f;
-      --white: #f8f6f2;
-      --maroon: #6b1a2a;
-      --muted: #888;
-      --rule: #d8d4cc;
+      --primary: #00897B;
+      --primary-dark: #00695C;
+      --accent: #FF6B35;
+      --bg: #F7F5F2;
+      --card: #FFFFFF;
+      --border: #E8E4E0;
+      --text: #1C1C1E;
+      --muted: #888580;
+      --white: #FFFFFF;
     }
 
     html { font-size: 16px; }
 
     body {
-      background: var(--white);
-      color: var(--black);
-      font-family: 'Inter', sans-serif;
-      font-weight: 300;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', -apple-system, sans-serif;
+      font-weight: 400;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
     }
 
     header {
-      padding: 48px 64px 0;
+      padding: 24px 32px;
       display: flex;
       justify-content: space-between;
-      align-items: baseline;
-    }
-
-    .wordmark {
-      font-family: 'IM Fell English', serif;
-      font-size: 1.125rem;
-      letter-spacing: 0.02em;
-      color: var(--black);
-      text-decoration: none;
-    }
-
-    .wordmark span { color: var(--maroon); }
-
-    nav a {
-      font-size: 0.75rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--muted);
-      text-decoration: none;
-      margin-left: 32px;
-    }
-
-    nav a:hover { color: var(--black); }
-
-    main {
-      flex: 1;
-      padding: 80px 64px 64px;
-      max-width: 1040px;
+      align-items: center;
+      max-width: 1100px;
       margin: 0 auto;
       width: 100%;
     }
 
-    .eyebrow {
-      font-size: 0.6875rem;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--maroon);
-      margin-bottom: 24px;
-      text-align: center;
+    .wordmark {
+      font-size: 1.125rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      text-decoration: none;
     }
 
-    h1 {
-      font-family: 'IM Fell English', serif;
-      font-size: clamp(2.5rem, 6vw, 4.25rem);
-      font-weight: 400;
-      line-height: 1.1;
-      letter-spacing: -0.01em;
-      margin-bottom: 24px;
-      text-align: center;
+    nav { display: flex; gap: 28px; }
+
+    nav a {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--muted);
+      text-decoration: none;
     }
 
-    .intro {
+    nav a:hover { color: var(--text); }
+
+    .hero {
+      background: var(--primary);
+      padding: 64px 32px 96px;
+      text-align: center;
+      color: var(--white);
+    }
+
+    .hero-icons {
+      display: grid;
+      grid-template-columns: repeat(2, 64px);
+      grid-template-rows: repeat(2, 64px);
+      gap: 12px;
+      justify-content: center;
+      margin-bottom: 24px;
+    }
+
+    .hero-icon {
+      width: 64px;
+      height: 64px;
+      border-radius: 100px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.75rem;
+    }
+
+    .hero-icon.i1 { background: rgba(255,255,255,0.16); }
+    .hero-icon.i2 { background: rgba(255,107,53,0.28); }
+    .hero-icon.i3 { background: rgba(255,255,255,0.14); }
+    .hero-icon.i4 { background: rgba(255,255,255,0.16); }
+
+    .hero h1 {
+      font-size: clamp(2.25rem, 6vw, 3.25rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+
+    .hero .tagline {
       font-size: 1.0625rem;
-      line-height: 1.7;
-      color: #444;
-      max-width: 620px;
-      margin: 0 auto 40px;
-      text-align: center;
+      color: rgba(255,255,255,0.85);
+      max-width: 480px;
+      margin: 0 auto 32px;
+      line-height: 1.6;
     }
 
     .ctas {
       display: flex;
       justify-content: center;
-      gap: 16px;
-      margin-bottom: 80px;
+      gap: 12px;
       flex-wrap: wrap;
     }
 
     .btn {
       display: inline-block;
-      font-size: 0.8125rem;
-      letter-spacing: 0.04em;
+      font-size: 0.9375rem;
+      font-weight: 700;
       text-decoration: none;
-      padding: 12px 28px;
+      padding: 14px 28px;
       border-radius: 100px;
-      border: 1px solid var(--black);
     }
 
     .btn-primary {
-      background: var(--maroon);
-      border-color: var(--maroon);
-      color: var(--white);
+      background: var(--white);
+      color: var(--primary);
     }
 
     .btn-secondary {
-      color: var(--black);
+      background: rgba(255,255,255,0.15);
+      color: var(--white);
+      border: 1.5px solid rgba(255,255,255,0.4);
+    }
+
+    main {
+      flex: 1;
+      max-width: 1000px;
+      margin: 0 auto;
+      width: 100%;
+      padding: 0 32px 96px;
     }
 
     .shots {
       display: flex;
       justify-content: center;
-      gap: 32px;
-      margin-bottom: 96px;
+      gap: 28px;
       flex-wrap: wrap;
+      margin-top: -56px;
+      margin-bottom: 88px;
     }
 
     .shots img {
-      width: 260px;
-      max-width: 80vw;
-      border-radius: 24px;
-      border: 1px solid var(--rule);
-      box-shadow: 0 24px 48px rgba(0,0,0,0.12);
+      width: 240px;
+      max-width: 78vw;
+      border-radius: 28px;
+      border: 6px solid var(--white);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.18);
     }
 
-    .rule {
-      width: 40px;
-      height: 1px;
-      background: var(--maroon);
-      margin: 0 auto 48px;
-    }
-
-    .features-label {
-      font-size: 0.6875rem;
-      letter-spacing: 0.16em;
+    .section-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: var(--muted);
-      margin-bottom: 24px;
+      color: var(--primary);
       text-align: center;
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-size: 1.75rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      text-align: center;
+      margin-bottom: 48px;
     }
 
     .features {
-      list-style: none;
-      max-width: 640px;
-      margin: 0 auto 96px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      margin-bottom: 96px;
     }
 
-    .feature {
-      border-bottom: 1px solid var(--rule);
-      padding: 24px 0;
+    .feature-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
     }
 
-    .feature:first-child { border-top: 1px solid var(--rule); }
+    .feature-icon {
+      font-size: 1.75rem;
+      margin-bottom: 12px;
+    }
 
     .feature-name {
-      font-family: 'IM Fell English', serif;
-      font-size: 1.25rem;
-      font-weight: 400;
+      font-size: 1.0625rem;
+      font-weight: 700;
       margin-bottom: 6px;
     }
 
     .feature-desc {
       font-size: 0.875rem;
-      color: #666;
+      color: var(--muted);
       line-height: 1.6;
     }
 
     .principle {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 48px 32px;
       text-align: center;
-      max-width: 560px;
-      margin: 0 auto 40px;
+      max-width: 640px;
+      margin: 0 auto;
     }
 
     .principle-label {
-      font-size: 0.6875rem;
-      letter-spacing: 0.16em;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: var(--maroon);
+      color: var(--accent);
       margin-bottom: 16px;
     }
 
     .principle-text {
-      font-family: 'IM Fell English', serif;
-      font-size: 1.5rem;
+      font-size: 1.375rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
       line-height: 1.4;
-      color: var(--black);
+      color: var(--text);
     }
 
     footer {
-      padding: 32px 64px;
-      border-top: 1px solid var(--rule);
+      padding: 32px;
+      border-top: 1px solid var(--border);
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
       gap: 12px;
+      max-width: 1100px;
+      margin: 0 auto;
+      width: 100%;
     }
 
     .footer-copy {
-      font-size: 0.6875rem;
+      font-size: 0.8125rem;
       color: var(--muted);
-      letter-spacing: 0.04em;
     }
 
     .footer-links a {
-      font-size: 0.6875rem;
+      font-size: 0.8125rem;
       color: var(--muted);
-      letter-spacing: 0.04em;
       text-decoration: none;
       margin-left: 20px;
+      font-weight: 500;
     }
 
-    .footer-links a:hover { color: var(--black); }
+    .footer-links a:hover { color: var(--text); }
 
     @media (max-width: 640px) {
-      header { padding: 32px 24px 0; }
-      main { padding: 56px 24px 48px; }
+      header { padding: 20px 24px; }
+      .hero { padding: 48px 24px 80px; }
+      main { padding: 0 24px 64px; }
       footer { padding: 24px; flex-direction: column; align-items: flex-start; }
       .footer-links a { margin-left: 0; margin-right: 20px; }
     }
@@ -238,53 +277,69 @@
 <body>
 
   <header>
-    <a class="wordmark" href="/">Omnium<span>.</span></a>
+    <a class="wordmark" href="/">Omnium</a>
     <nav>
       <a href="/pickipicki/support.html">Support</a>
       <a href="mailto:ben@omniumapps.com">Contact</a>
     </nav>
   </header>
 
-  <main>
-    <p class="eyebrow">PickiPicki</p>
-    <h1>Group dining, decided.</h1>
-    <p class="intro">Picking a restaurant for a group is easy until someone's celiac, someone's vegetarian, someone's on a budget, and someone just really doesn't want Thai again. PickiPicki solves it — we research each person's needs individually, then hand your group a short list to choose from. You still decide.</p>
-
+  <div class="hero">
+    <div class="hero-icons">
+      <span class="hero-icon i1">🍴</span>
+      <span class="hero-icon i2">🍕</span>
+      <span class="hero-icon i3">🍷</span>
+      <span class="hero-icon i4">☕</span>
+    </div>
+    <h1>PickiPicki</h1>
+    <p class="tagline">Picking a restaurant for a group is easy until someone's celiac, someone's vegetarian, someone's on a budget, and someone just really doesn't want Thai again. PickiPicki solves it.</p>
     <div class="ctas">
       <a class="btn btn-primary" href="#">Get PickiPicki</a>
       <a class="btn btn-secondary" href="/pickipicki/support.html">Support</a>
     </div>
+  </div>
 
+  <main>
     <div class="shots">
       <img src="assets/screenshot-dietary.png" alt="PickiPicki dietary restrictions screen, showing profile options like Celiac/GF, Vegan, Vegetarian, and a custom restriction field">
       <img src="assets/screenshot-recommendations.png" alt="PickiPicki restaurant recommendations screen, showing a group score, photo, and rationale for a matched restaurant">
     </div>
 
-    <div class="rule"></div>
+    <p class="section-label">How it works</p>
+    <p class="section-title">Find somewhere everyone can eat.</p>
 
-    <p class="features-label">How it works</p>
-    <ul class="features">
-      <li class="feature">
+    <div class="features">
+      <div class="feature-card">
+        <p class="feature-icon">🧾</p>
         <p class="feature-name">Build your food profile</p>
-        <p class="feature-desc">Cuisines you love, ones you don't, dietary restrictions as specific as you need — from "gluten-free" to a custom note we'll actually read — price range, and how far you're willing to travel.</p>
-      </li>
-      <li class="feature">
+        <p class="feature-desc">Cuisines you love, ones you don't, dietary restrictions as specific as you need — from "gluten-free" to a custom note we'll actually read — price range, and how far you'll travel.</p>
+      </div>
+      <div class="feature-card">
+        <p class="feature-icon">🔎</p>
         <p class="feature-name">Start a session with your group</p>
-        <p class="feature-desc">We research nearby restaurants against each person's profile individually, then weigh everyone's needs against each other to surface a short list of places that actually work for the whole group.</p>
-      </li>
-      <li class="feature">
+        <p class="feature-desc">We research nearby restaurants against each person's profile individually, then weigh everyone's needs against each other to build a short list.</p>
+      </div>
+      <div class="feature-card">
+        <p class="feature-icon">👨‍👩‍👧</p>
         <p class="feature-name">Add family as dependent profiles</p>
         <p class="feature-desc">Kids or family members who don't need their own login still get a full profile, so their dietary needs count too.</p>
-      </li>
-      <li class="feature">
+      </div>
+      <div class="feature-card">
+        <p class="feature-icon">🔗</p>
         <p class="feature-name">Friend groups, your way</p>
-        <p class="feature-desc">Add friends by QR code, a friend code, or by matching your contacts. Form standing groups for the people you eat out with most.</p>
-      </li>
-      <li class="feature">
+        <p class="feature-desc">Add friends with a QR code, a friend code, or by matching your contacts. Form standing groups for the people you eat out with most.</p>
+      </div>
+      <div class="feature-card">
+        <p class="feature-icon">🕓</p>
         <p class="feature-name">Remembers your history</p>
         <p class="feature-desc">Past sessions are saved, so your group's go-to spots are one tap away — you're not solving the same problem twice.</p>
-      </li>
-    </ul>
+      </div>
+      <div class="feature-card">
+        <p class="feature-icon">✅</p>
+        <p class="feature-name">You still decide</p>
+        <p class="feature-desc">PickiPicki narrows it down to a short list — your group makes the final call, every time.</p>
+      </div>
+    </div>
 
     <div class="principle">
       <p class="principle-label">Our principle</p>
